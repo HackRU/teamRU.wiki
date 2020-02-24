@@ -16,8 +16,8 @@ When updating a profile, you should send the old values in addition to the new o
 **Example JSON for POST:**
 ```
 {
-    "skills": "string separated by comma",
-    "prizes": "OPTIONAL, string separated by comma",
+    "skills": "java, python, flask",
+    "prizes": "prize1, prize2, prize2"
 }
 ```
 
