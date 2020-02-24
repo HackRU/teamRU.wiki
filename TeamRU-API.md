@@ -10,19 +10,30 @@
 ```
 {
     "skills": "string separated by comma",
-    "prizes": "OPTIONAL, "string separated by comma",
+    "prizes": "OPTIONAL, string separated by comma",
 }
 ```
+
+When updating a profile, you should send the old values in addition to the new ones
 
 **Returns:**
 
 Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
-User successfully added to team | ` Sucesss ` | 200 | ` text/plain `
-User has no data | ` Required info not found ` | 400 | ` text/plain `
-User has no email | ` Required info not found ` | 400 | ` text/plain `
-Team is complete | ` A team can't have more than 4 members ` | 401 | ` text/plain `
-Team is full | ` Team is complete ` | 401 | ` text/plain `
-User is already on a team | ` This person is already in a team ` | 402 | `text/plain`
-Email or token are wrong | ` Invalid Request ` | 403 | `text/plain`
-User does not have HackRU profile | ` This person doesn't have a hackru profile ` | 405 | `text/plain`
+lcs Validate endpoint failed | ` Invalid request ` | 404 | ` text/plain `
+
+**GET Returns:**
+
+Situation | Value | HTTP Code | Type
+--------- | ----- | --------- | ----
+User doesn't have a teamBuilder profile  | ` User Not found ` | 401 | ` text/plain `
+Profile returned  | ` {"_id": "email", "skills": ["java", "python", "flask"], "prizes": ["prize1", "prize2"], "hasateam": False} ` | 200 | ` text/plain `
+
+
+**POST Returns:**
+
+Situation | Value | HTTP Code | Type
+--------- | ----- | --------- | ----
+Skills not found | ` Required info not found ` | 400 | ` text/plain `
+Profile updated successfully | ` Successful update ` | 200 | ` text/plain `
+Profile created successfully  | ` Profile created ` | 201 | ` text/plain `
