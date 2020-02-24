@@ -158,3 +158,20 @@ Situation | Value | HTTP Code | Type
 lcs Validate endpoint failed | ` Invalid request ` | 404 | ` text/plain `
 User not in a team | ` Team Not found ` | 400 | ` text/plain `
 team profile successfully returned | `{"_id": "team3", "complete": false, "desc": "hi, we are a team of five and plan on creating a web app. we are looking for someone who knows python and flask", "members": ["test1@gmail.com","test2@gmail.com", "test3@gmail.com"], "names": ["test1 test1", "test2 test2", "test3 test3"], "partnerskills": ["python", "flask"], "prizes": ["prize9", "prize8"]}` | 200 | ` text/plain `` | 200 | ` text/plain `
+
+
+## /team-recommendations
+
+**Method:** GET
+
+**Data:** JSON
+
+**Returns:**
+
+Situation | Value | HTTP Code | Type
+--------- | ----- | --------- | ----
+lcs Validate endpoint failed | ` Invalid request ` | 404 | ` text/plain `
+User doesn't have a teamBuilder profile | ` Invalid user ` | 403 | ` text/plain `
+User has a team | ` User in a team ` | 401 | ` text/plain `
+User has a team | ` No recommendations found ` | 400 | ` text/plain `
+team profiles successfully returned | `[ { "_id": "team3", "complete": false, "desc": "hi, we are a team of two and plan on creating a web app. we are looking for someone who knows python and flask","members": ["test1@gmail.com", "test2@gmail.com"], "partnerskills": ["python", "flask"], "prizes": ["prize9", "prize8" ]}, {"_id": "team5", "complete": false, "desc": "looking for somone who knows java and kotlin", "members": ["test4@gmail.com"], "partnerskills": ["java", "kotlin"], "prizes": ["prize4"]} ]` | 200 | ` text/plain `` | 200 | ` text/plain `
