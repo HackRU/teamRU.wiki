@@ -33,7 +33,7 @@ lcs Validate endpoint failed | ` Invalid request ` | 404 | ` text/plain `
 Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
 User doesn't have a teamBuilder profile  | ` User Not found ` | 401 | ` text/plain `
-Profile returned  | ` {"_id": "email", "skills": ["java", "python", "flask"], "prizes": ["prize1", "prize2"], "hasateam": False} ` | 200 | ` text/plain `
+Profile returned  | ` {"_id": "john@gmail.com", "skills": ["java", "python", "flask"], "prizes": ["prize1", "prize2"], "hasateam": False, "name": "John"} ` | 200 | ` text/plain `
 
 
 **POST Returns:**
