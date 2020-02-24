@@ -57,7 +57,7 @@ Profile created successfully  | ` Profile created ` | 201 | ` text/plain `
     "name": "team1",
     "desc": "hi, we are a team of two and plan on creating an android app. We are looking for someone who knows java or kotlin",
     "skills": "java, kotlin",
-    "prizes": "prize1, prize2",
+    "prizes": "prize1, prize2"
 }
 ```
 **Returns:**
@@ -68,3 +68,5 @@ lcs Validate endpoint failed | ` Invalid request ` | 404 | ` text/plain `
 Missing requires information | ` Required info not found ` | 400 | ` text/plain `
 User doesn't have a teamBuilder profile | ` Invalid user ` | 403 | ` text/plain `
 Team with the same name already exists | ` Invalid name ` | 401 | ` text/plain `
+User can't start a team while they are in one already | ` User in a team ` | 402 | ` text/plain `
+Team created successfully | ` Success ` | 200 | ` text/plain `
