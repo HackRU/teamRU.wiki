@@ -143,8 +143,7 @@ Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
 lcs Validate endpoint failed | ` Invalid request ` | 404 | ` text/plain `
 No teams match up the filter | ` No open teams ` | 400 | ` text/plain `
-Team created successfully | ` [
-        {
+Team created successfully | ` [ {
             "_id": "team3",
             "complete": false,
             "desc": "hi, we are a two of five and plan on creating a web app. we are looking for someone who knows python and flask",
