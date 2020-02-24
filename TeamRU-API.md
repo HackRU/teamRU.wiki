@@ -70,3 +70,42 @@ User doesn't have a teamBuilder profile | ` Invalid user ` | 403 | ` text/plain 
 Team with the same name already exists | ` Invalid name ` | 401 | ` text/plain `
 User can't start a team while they are in one already | ` User in a team ` | 402 | ` text/plain `
 Team created successfully | ` Success ` | 200 | ` text/plain `
+
+
+## /leave-team
+
+**Method:** POST
+
+**Returns:**
+
+Situation | Value | HTTP Code | Type
+--------- | ----- | --------- | ----
+lcs Validate endpoint failed | ` Invalid request ` | 404 | ` text/plain `
+Missing requires information | ` User doesn't have a team ` | 400 | ` text/plain `
+Team created successfully | ` Success ` | 200 | ` text/plain `
+
+
+## /add-team-member
+
+**Method:** POST
+
+**Data:** JSON
+
+**Example JSON:**
+```
+{
+    "email": "john@gmail.com",
+}
+```
+**Returns:**
+
+Situation | Value | HTTP Code | Type
+--------- | ----- | --------- | ----
+lcs Validate endpoint failed | ` Invalid request ` | 404 | ` text/plain `
+Email is missing | ` Required info not found ` | 400 | ` text/plain `
+lcs auth endpoint failed | ` auth endpoint failed ` | 401 | ` text/plain `
+lcs read endpoint failed | ` Partner doesn't have a hackru account ` | 402 | ` text/plain `
+User doesn't have a team | ` User not in a team ` | 405 | ` text/plain `
+Team is either marked complete by hackers or has four members | ` Team complete ` | 403 | ` text/plain `
+Partner in another team | ` Partner in a team ` | 406 | ` text/plain `
+Team created successfully | ` Success ` | 200 | ` text/plain `
