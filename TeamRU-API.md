@@ -1,13 +1,13 @@
 # This is a listing of all of TeamRU API.
 
-## /add-team-member
+## /profile
 
-**Method:** POST
+**Method:** GET, POST
 
 **Data:** JSON
 
-**Example JSON:**
-> { }
+**Example JSON for POST:**
+> {"skills": "skills should be given as a string separated by comma", "prizes": "prizes are optional but if given, should be a string separated by comma"}
 
 **Returns:**
 
