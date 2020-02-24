@@ -82,7 +82,7 @@ Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
 lcs Validate endpoint failed | ` Invalid request ` | 404 | ` text/plain `
 User not in a team | ` User doesn't have a team ` | 400 | ` text/plain `
-Team created successfully | ` Success ` | 200 | ` text/plain `
+User left team successfully | ` Success ` | 200 | ` text/plain `
 
 
 ## /add-team-member
@@ -108,7 +108,7 @@ lcs read endpoint failed | ` Partner doesn't have a hackru account ` | 402 | ` t
 User doesn't have a team | ` User not in a team ` | 405 | ` text/plain `
 Team is either marked complete by hackers or has four members | ` Team complete ` | 403 | ` text/plain `
 Partner in another team | ` Partner in a team ` | 406 | ` text/plain `
-Team created successfully | ` Success ` | 200 | ` text/plain `
+Hacker added successfully | ` Success ` | 200 | ` text/plain `
 
 
 ## /team-complete
@@ -121,7 +121,7 @@ Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
 lcs Validate endpoint failed | ` Invalid request ` | 404 | ` text/plain `
 User doesn't have a team | ` User not in a team ` | 401 | ` text/plain `
-Team created successfully | ` Success ` | 200 | ` text/plain `
+Team market complete successfully | ` Success ` | 200 | ` text/plain `
 
 
 ## /open-teams
@@ -143,4 +143,4 @@ Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
 lcs Validate endpoint failed | ` Invalid request ` | 404 | ` text/plain `
 No teams match up the filter | ` No open teams ` | 400 | ` text/plain `
-Team created successfully | `[ { "_id": "team3", "complete": false, "desc": "hi, we are a team of two and plan on creating a web app. we are looking for someone who knows python and flask","members": ["test1@gmail.com", "test2@gmail.com"], "partnerskills": ["python", "flask"], "prizes": ["prize9", "prize8" ]}, {"_id": "team5", "complete": false, "desc": "looking for somone who knows java and kotlin", "members": ["test4@gmail.com"], "partnerskills": ["java", "kotlin"], "prizes": ["prize4"]} ]` | 200 | ` text/plain `
+profiles of open teams | `[ { "_id": "team3", "complete": false, "desc": "hi, we are a team of two and plan on creating a web app. we are looking for someone who knows python and flask","members": ["test1@gmail.com", "test2@gmail.com"], "partnerskills": ["python", "flask"], "prizes": ["prize9", "prize8" ]}, {"_id": "team5", "complete": false, "desc": "looking for somone who knows java and kotlin", "members": ["test4@gmail.com"], "partnerskills": ["java", "kotlin"], "prizes": ["prize4"]} ]` | 200 | ` text/plain `
