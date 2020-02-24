@@ -5,7 +5,7 @@
 **Method:** GET, POST
 
 ```
-GET is used to return a profile while post is used to create and update a profile.
+GET is used to return a profile while POST is used to create and update a profile.
 ```
 ``` 
 When updating a profile, you should send the old values in addition to the new ones.
