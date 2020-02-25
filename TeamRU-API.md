@@ -1,4 +1,4 @@
-# This is a listing of TeamRU API endpoints.
+# TeamRU API Endpoints
 
 ## /profile
 
