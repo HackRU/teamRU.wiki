@@ -125,7 +125,7 @@ Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
 lcs Validate endpoint failed | ` Invalid request ` | 404 | ` text/plain `
 User doesn't have a team | ` User not in a team ` | 401 | ` text/plain `
-Team market complete successfully | ` True or False ` | 200 | ` text/plain `
+Team marked complete successfully | ` True or False ` | 200 | ` text/plain `
 
 
 ## /open-teams
