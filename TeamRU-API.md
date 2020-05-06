@@ -1,6 +1,6 @@
 # TeamRU API Endpoints
 
-## /profile
+## /user-profile
 
 **Method:** GET, POST
 
@@ -113,6 +113,10 @@ Hacker added successfully | ` Success ` | 200 | ` text/plain `
 
 ## /team-complete
 
+```
+This endpoint reverses the status of the team in the database and returns the new status when the request is successful. It returns True if the team was marked incomplete but now marked complete, and False if the team was marked complete and now it is incomplete.
+```
+
 **Method:** POST
 
 **Returns:**
@@ -121,7 +125,7 @@ Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
 lcs Validate endpoint failed | ` Invalid request ` | 404 | ` text/plain `
 User doesn't have a team | ` User not in a team ` | 401 | ` text/plain `
-Team market complete successfully | ` Success ` | 200 | ` text/plain `
+Team market complete successfully | ` True or False ` | 200 | ` text/plain `
 
 
 ## /open-teams
