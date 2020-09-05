@@ -1,1 +1,1 @@
-Welcome to the teamRU wiki!
+Welcome to the TeamRU Wiki!
