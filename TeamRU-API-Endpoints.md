@@ -2,12 +2,16 @@
 
 All requests must be made by passing a valid LCS token in with the headers.
 
-`<user_id>` is a URL safe base64 encoded string of a user's email address. URL safe means that we substitute `-` instead of `+` and `_` instead of `/` in the standard Base64 alphabet. See [here](https://docs.python.org/3/library/base64.html#base64.urlsafe_b64decode) for more information. 
+`<user_id>` is a URL safe base64 encoded string of a user's email address. URL safe means that we substitute `-` instead of `+` and `_` instead of `/` in the standard Base64 alphabet. See [here](https://docs.python.org/3/library/base64.html#base64.urlsafe_b64decode) for more information.
 
 ## /users
 
 ### GET
 Retrieves all available users in TeamRU. Filter by query parameters.
+
+**Query Parameters:**
+- `limit` [optional] Number of profiles to be returned (when missing, no limit)
+- `hasateam` [optional] Only users in teams, or only users not in teams (when missing, return both)
 
 **Returns:**
 
@@ -21,10 +25,9 @@ Creates a new user profile.
 **Example Request Body:**
 ```json
 {
-    "name": "John Doe",
     "user_email": "johndoe@hackru.org",
-    "skills": "java, python, flask",
-    "prizes": "prize1, prize2, prize2",
+    "skills": ["java", "python", "flask"],
+    "prizes": ["prize1", "prize2", "prize3"],
     "bio": "Hi there!",
     "github": "https://github.com/<username>"
 }
@@ -35,6 +38,7 @@ Creates a new user profile.
 Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
 Success | `{"message": "User profile successfully created"}` | 201 | `application/json`
+User already exists | `{"error": "User already exists"}` | 400 | `application/json`
 
 ## /users/<user_id>
 
@@ -45,7 +49,7 @@ Retrieves a single user profile.
 
 Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
-Success  | `{"_id": "john@gmail.com", "skills": ["java", "python", "flask"], "prizes": ["prize1", "prize2"], "hasateam": false, "name": "John", "potentialteams": ["team1", "team2"}` | 200 | `application/json`
+Success  | `{"_id": "johndoe@hackru.org", "skills": ["java", "python", "flask"], "prizes": ["prize1", "prize2", "prize3"], "bio": "Hi there!", "github": "https://github.com/<username>", "hasateam": false, "potentialteams": ["team1", "team2"]}` | 200 | `application/json`
 User not found | `{"error": "User not found"}` | 404 | `application/json`
 
 ### PUT
@@ -54,11 +58,10 @@ Updates a single user profile.
 **Example Request Body:**
 ```json
 {
-    "name": "John Doe",
     "user_email": "johndoe@hackru.org",
     "skills": "java, python, flask",
-    "prizes": "prize1, prize2, prize2",
-    "bio": "Hi there!",
+    "prizes": "prize1, prize2, prize3",
+    "bio": "Hi there! This is my updated bio.",
     "github": "https://github.com/<username>"
 }
 ```
@@ -89,11 +92,10 @@ Creates a new team profile.
 ```json
 {
     "user_email": "test1@gmail.com",
-    "token": "fvbnlfjnvfjnvf",
     "name": "team1",
     "desc": "hi, we are a team of two and plan on creating an android app. We are looking for someone who knows java or kotlin",
-    "skills": "java, kotlin",
-    "prizes": "prize1, prize2",
+    "skills": ["java, kotlin"],
+    "prizes": ["prize1, prize2"],
 }
 ```
 
@@ -102,30 +104,33 @@ Creates a new team profile.
 Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
 Success | `{"message": "Team profile successfully created"}` | 201 | `application/json`
+User not found in TeamRU | `{"message": "Invalid user"}` | 403 | `application/json`
+User already belongs to a team | `{"message": "User in a team"}` | 402 | `application/json`
+Team name already exists | `{"message": "Team name already exists"}` | 401 | `application/json`
 
-## /teams/<user_id>
+## /teams/<team_id>
 
 ### GET
-Retrieves a single team profile.
+Retrieves a single team profile of the specified user.
 
 **Returns:**
 
 Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
-Team profile successfully returned | `{"_id": "team3", "complete": false, "desc": "hi, we are a team of five and plan on creating a web app. we are looking for someone who knows python and flask", "members": ["test1@gmail.com","test2@gmail.com", "test3@gmail.com"], "names": ["test1 test1", "test2 test2", "test3 test3"], "partnerskills": ["python", "flask"], "prizes": ["prize9", "prize8"], "interested", ["k@gmail.com, "ahm@gmail.com"]}` | 200 | ` Application/JSON `
+Team profile successfully returned | `{"team": {"_id": "team3", "complete": false, "desc": "hi, we are a team of five and plan on creating a web app. we are looking for someone who knows python and flask", "members": ["test1@gmail.com","test2@gmail.com", "test3@gmail.com"], "names": ["test1 test1", "test2 test2", "test3 test3"], "partnerskills": ["python", "flask"], "prizes": ["prize9", "prize8"], "interested", ["k@gmail.com, "ahm@gmail.com"]}}` | 200 | `application/json`
+User not in a team | `{"message": "User not in a team"}` | 401 | `application/json`
 
 ### PUT
-Updates a single team profile.
+Updates a single team profile of the specified user.
 
 **Example Request Body:**
 ```json
 {
     "user_email": "test1@gmail.com",
-    "token": "fvbnlfjnvfjnvf",
     "name": "team1",
     "desc": "hi, we are a team of two and plan on creating an android app. We are looking for someone who knows java or kotlin",
     "skills": "java, kotlin",
-    "prizes": "prize1, prize2",
+    "prizes": "prize1, prize2"
 }
 ```
 
@@ -133,4 +138,92 @@ Updates a single team profile.
 
 Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
+Success | `{"message": "Team profile successfully updated"}` | 200 | `application/json`
+User not in a team | `{"message": "User not in a team"}` | 401 | `application/json`
 
+## /teams/<team_id>/invite
+
+### POST
+Send an invite to another team. <team_id> is the team making the invite.
+
+**Example Request Body:**
+```json
+{
+    "name": "team2"
+}
+```
+
+**Returns:**
+
+Situation | Value | HTTP Code | Type
+--------- | ----- | --------- | ----
+Success | `{"message": "Success"}` | 200 | `application/json`
+Invalid team name | `{"message": "Invalid name"}` | 402 | `application/json`
+Team size too big | `{"message": "Team size will be greater than 4"}` | 403 | `application/json`
+Team(s) already complete | `{"message": "Team already complete"}` | 405 | `application/json`
+
+## /teams/<team_id>/confirm
+
+### POST
+Confirm an invite from another team. <team_id> is the team confirming the invite.
+
+**Example Request Body:**
+```json
+{
+    "name": "team2"
+}
+```
+
+**Returns:**
+
+Situation | Value | HTTP Code | Type
+--------- | ----- | --------- | ----
+Success | `{"message": "Success"}` | 200 | `application/json`
+Invalid team name | `{"message": "Invalid name"}` | 402 | `application/json`
+Team size too big | `{"message": "Team size will be greater than 4"}` | 403 | `application/json`
+Team(s) already complete | `{"message": "Team Complete"}` | 405 | `application/json`
+
+
+## /teams/<team_id>/rescind
+
+### POST
+Rescind an invite to another team. <team_id> is the team rescinding the invite.
+
+**Example Request Body:**
+```json
+{
+    "name": "team2"
+}
+```
+
+**Returns:**
+
+Situation | Value | HTTP Code | Type
+--------- | ----- | --------- | ----
+Success | `{"message": "Success"}` | 200 | `application/json`
+Invalid team name | `{"message": "Invalid name"}` | 402 | `application/json`
+
+## /teams/<team_id>/reject
+
+### POST
+Reject an invite from another team. <team_id> is the team rejecting the invite.
+
+**Example Request Body:**
+```json
+{
+    "name": "team2"
+}
+```
+
+**Returns:**
+
+Situation | Value | HTTP Code | Type
+--------- | ----- | --------- | ----
+Success | `{"message": "Success"}` | 200 | `application/json`
+Invalid team name | `{"message": "Invalid name"}` | 402 | `application/json`
+
+# /matches/<team_id>
+Returns matches for a specific team.
+
+Simliar to GET /teams
+TBD
