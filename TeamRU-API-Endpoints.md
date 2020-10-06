@@ -2,7 +2,7 @@
 
 All requests must be made by passing a valid LCS token in with the headers.
 
-`<user_id>` is a URL safe base64 encoded string of a user's email address. URL safe means that we substitute `-` instead of `+` and `_` instead of `/` in the standard Base64 alphabet. See [here](https://docs.python.org/3/library/base64.html#base64.urlsafe_b64decode) for more information.
+**Format:** `{"token": ""}`
 
 ## /users
 
@@ -29,7 +29,9 @@ Creates a new user profile.
     "skills": ["java", "python", "flask"],
     "prizes": ["prize1", "prize2", "prize3"],
     "bio": "Hi there!",
-    "github": "https://github.com/<username>"
+    "github": "https://github.com/<username>",
+    "interests": ["Blockchain", "Machine Learning"],
+    "seriousness": 4
 }
 ```
 
@@ -40,7 +42,7 @@ Situation | Value | HTTP Code | Type
 Success | `{"message": "User profile successfully created"}` | 201 | `application/json`
 User already exists | `{"error": "User already exists"}` | 400 | `application/json`
 
-## /users/<user_id>
+## /users/profile
 
 ### GET
 Retrieves a single user profile.
@@ -49,7 +51,7 @@ Retrieves a single user profile.
 
 Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
-Success  | `{"_id": "johndoe@hackru.org", "skills": ["java", "python", "flask"], "prizes": ["prize1", "prize2", "prize3"], "bio": "Hi there!", "github": "https://github.com/<username>", "hasateam": false, "potentialteams": ["team1", "team2"]}` | 200 | `application/json`
+Success  | `{"_id": "johndoe@hackru.org", "skills": ["java", "python", "flask"], "prizes": ["prize1", "prize2", "prize3"], "bio": "Hi there!", "github": "https://github.com/<username>", "interests": ["Blockchain", "Machine Learning"], "seriousness": 4, "hasateam": false}` | 200 | `application/json`
 User not found | `{"error": "User not found"}` | 404 | `application/json`
 
 ### PUT
@@ -59,10 +61,12 @@ Updates a single user profile.
 ```json
 {
     "user_email": "johndoe@hackru.org",
-    "skills": "java, python, flask",
-    "prizes": "prize1, prize2, prize3",
-    "bio": "Hi there! This is my updated bio.",
-    "github": "https://github.com/<username>"
+    "skills": ["java", "python", "html", "css"],
+    "prizes": ["prize1", "prize2", "prize3"],
+    "bio": "Hi there!",
+    "github": "https://github.com/<username>",
+    "interests": ["Blockchain", "Machine Learning"],
+    "seriousness": 5
 }
 ```
 
@@ -117,7 +121,7 @@ Retrieves a single team profile of the specified user.
 
 Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
-Team profile successfully returned | `{"team": {"_id": "team3", "complete": false, "desc": "hi, we are a team of five and plan on creating a web app. we are looking for someone who knows python and flask", "members": ["test1@gmail.com","test2@gmail.com", "test3@gmail.com"], "names": ["test1 test1", "test2 test2", "test3 test3"], "partnerskills": ["python", "flask"], "prizes": ["prize9", "prize8"], "interested", ["k@gmail.com, "ahm@gmail.com"]}}` | 200 | `application/json`
+Team profile successfully returned | `{"team": {"_id": "team3", "complete": false, "desc": "hi, we are a team of five and plan on creating a web app. we are looking for someone who knows python and flask", "members": ["test1@gmail.com","test2@gmail.com", "test3@gmail.com"], "names": ["test1 test1", "test2 test2", "test3 test3"], "partnerskills": ["python", "flask"], "prizes": ["prize9", "prize8"], "outgoing_inv": ["k@gmail.com, "ahm@gmail.com"], "incoming_inv": ["k@gmail.com, "ahm@gmail.com"]}}` | 200 | `application/json`
 User not in a team | `{"message": "User not in a team"}` | 401 | `application/json`
 
 ### PUT
