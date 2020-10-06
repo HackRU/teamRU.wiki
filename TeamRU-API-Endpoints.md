@@ -88,6 +88,7 @@ Retrieves all available teams in TeamRU. Filter by query parameters.
 Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
 Success | `{"team_profiles": [ ... ]}` | 200 | `application/json`
+No open teams | `{"message": "No open teams"}` | 400 | `application/json`
 
 ### POST
 Creates a new team profile.
@@ -108,21 +109,22 @@ Creates a new team profile.
 Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
 Success | `{"message": "Team profile successfully created"}` | 201 | `application/json`
-User not found in TeamRU | `{"message": "Invalid user"}` | 403 | `application/json`
-User already belongs to a team | `{"message": "User in a team"}` | 402 | `application/json`
-Team name already exists | `{"message": "Team name already exists"}` | 401 | `application/json`
+User not found in TeamRU | `{"message": "User does not exist"}` | 404 | `application/json`
+Team name already exists | `{"message": "Team name already exists"}` | 400 | `application/json`
+User already belongs to a team | `{"message": "User in a team"}` | 400 | `application/json`
 
 ## /teams/<team_id>
 
 ### GET
-Retrieves a single team profile of the specified user.
+Retrieves a single team profile of the specified team.
 
 **Returns:**
 
 Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
-Team profile successfully returned | `{"team": {"_id": "team3", "complete": false, "desc": "hi, we are a team of five and plan on creating a web app. we are looking for someone who knows python and flask", "members": ["test1@gmail.com","test2@gmail.com", "test3@gmail.com"], "names": ["test1 test1", "test2 test2", "test3 test3"], "partnerskills": ["python", "flask"], "prizes": ["prize9", "prize8"], "outgoing_inv": ["k@gmail.com, "ahm@gmail.com"], "incoming_inv": ["k@gmail.com, "ahm@gmail.com"]}}` | 200 | `application/json`
-User not in a team | `{"message": "User not in a team"}` | 401 | `application/json`
+Success | `{"_id": "team3", "complete": false, "desc": "hi, we are a team of five and plan on creating a web app. we are looking for someone who knows python and flask", "members": ["test1@gmail.com","test2@gmail.com", "test3@gmail.com"], "skills": ["python", "flask"], "prizes": ["prize9", "prize8"], "outgoing_inv": ["k@gmail.com, "ahm@gmail.com"], "incoming_inv": ["k@gmail.com, "ahm@gmail.com"]}` | 200 | `application/json`
+Team does not exist | `{"message": "Team does not exist"}` | 400 | `application/json`
+User not in team | `{"message": "User not in team <team_name>"}` | 403 | `application/json`
 
 ### PUT
 Updates a single team profile of the specified user.
@@ -143,7 +145,8 @@ Updates a single team profile of the specified user.
 Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
 Success | `{"message": "Team profile successfully updated"}` | 200 | `application/json`
-User not in a team | `{"message": "User not in a team"}` | 401 | `application/json`
+Team does not exist | `{"message": "Team does not exist"}` | 404 | `application/json`
+User not in team | `{"message": "User not in team <team_name>"}` | 403 | `application/json`
 
 ## /teams/<team_id>/invite
 
