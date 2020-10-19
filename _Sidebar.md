@@ -1,4 +1,5 @@
 **For Users**
+- [Using TeamRU](Using-TeamRU)
 - [API Docs](TeamRU-API-Endpoints)
 
 **Legacy**
