@@ -1,5 +1,3 @@
-# TeamRU API
-
 All requests must be made by passing a valid LCS token in with the headers.
 
 **Format:** `{"token": ""}`

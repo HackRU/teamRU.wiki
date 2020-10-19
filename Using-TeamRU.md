@@ -1,5 +1,3 @@
-# Using TeamRU
-
 NOTE: This documentation is meant for people looking to consume TeamRU. The structures of objects presented here are slightly different from their representations inside the database, and are missing certain fields that are used internally. For more information, please refer to developer documentation.
 
 ## The User Object
