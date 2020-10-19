@@ -5,16 +5,17 @@ All requests must be made by passing a valid LCS token in with the headers.
 **Format:** `{"token": ""}`
 
 ## Endpoints
-- [/users](#/users)
-- [/users/profile](#/users/profile)
-- [/teams](#/teams)
-- [/teams/<team_id>/complete](#/teams/<team_id>/complete)
-- [/teams/<team_id>/leave](#/teams/<team_id>/leave)
-- [/teams/<team_id>/invite](#/teams/<team_id>/invite)
-- [/teams/<team_id>/rescind](#/teams/<team_id>/rescind)
-- [/teams/<team_id>/confirm](#/teams/<team_id>/confirm)
-- [/teams/<team_id>/reject](#/teams/<team_id>/reject)
-- [/matches/<team_id>](#/matches/<team_id>)
+- [/users](#users)
+- [/users/profile](#usersprofile)
+- [/teams](#teams)
+- [/teams/<team_id>](#teamsteam_id)
+- [/teams/<team_id>/complete](#teamsteam_idcomplete)
+- [/teams/<team_id>/leave](#teamsteam_idleave)
+- [/teams/<team_id>/invite](#teamsteam_idinvite)
+- [/teams/<team_id>/confirm](#teamsteam_idconfirm)
+- [/teams/<team_id>/rescind](#teamsteam_idrescind)
+- [/teams/<team_id>/reject](#teamsteam_idreject)
+- [/matches/<team_id>](#matchesteam_id)
 
 ## /users
 
