@@ -103,7 +103,7 @@ Retrieves all available teams in TeamRU. Filter by query parameters.
 
 **Query Parameters:**
 - `offset` [optional | default 0] Number of teams to skip before selecting teams for the response
-- `limit`: [optional | default 10] Number of teams in the response
+- `limit` [optional | default 10] Number of teams in the response
 
 **Returns:**
 
