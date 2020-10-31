@@ -145,7 +145,7 @@ Retrieves a single team profile of the specified team.
 
 Situation | Value | HTTP Code | Type
 --------- | ----- | --------- | ----
-Success | `{"team_id": "qwerty12345", "name": "team3", "complete": false, "desc": "hi, we are a team of five and plan on creating a web app. we are looking for someone who knows python and flask", "members": ["test1@gmail.com","test2@gmail.com", "test3@gmail.com"], "skills": ["python", "flask"], "prizes": ["prize9", "prize8"], "outgoing_inv": ["qwerty23456", "poiuyt23456"], "incoming_inv": ["yuioip7890", "asdfghj2345678"]}` | 200 | `application/json`
+Success | `{"team_id": "qwerty12345", "name": "team3", "complete": false, "desc": "hi, we are a team of five and plan on creating a web app. we are looking for someone who knows python and flask", "members": [{"user_id": "test1@gmail.com", "bio": "", "seriousness": 3},{"user_id": "test2@gmail.com", "bio": "", "seriousness": 3}, {"user_id": "test3@gmail.com", "bio": "", "seriousness": 3}], "skills": ["python", "flask"], "prizes": ["prize9", "prize8"], "outgoing_inv": ["qwerty23456", "poiuyt23456"], "incoming_inv": ["yuioip7890", "asdfghj2345678"]}` | 200 | `application/json`
 Team does not exist | `{"message": "Team does not exist"}` | 400 | `application/json`
 User not in team | `{"message": "User not in team <team_id>"}` | 403 | `application/json`
 

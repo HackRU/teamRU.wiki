@@ -19,7 +19,7 @@ Field | Type | What? | Default
 team_id | `string` | A 15 character cryptographically secure random string, generated using [shortUUID](https://github.com/skorokithakis/shortuuid). | Required
 name | `string` | The team's name. | Required
 desc | `string` | The team's description. | Required
-members | `string[]` | A list containing the `user_id` of each member on the team. | Empty list
+members | `json[]` | A list containing JSONs with partial user objects, with fields `user_id`, `bio`, `seriousness` of each member on the team. | Empty list
 skills | `string[]` | A list of the team's skills. | Empty list
 prizes | `string[]` | A list of the team's desired prizes. | Empty list
 complete | `boolean` | The completion status of a team (team is not looking for members if this value is True). | False
