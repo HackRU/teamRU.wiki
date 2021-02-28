@@ -10,6 +10,7 @@ All requests must be made by passing a valid LCS token in with the headers.
 - [/teams/<team_id>/complete](#teamsteam_idcomplete)
 - [/teams/<team_id>/leave](#teamsteam_idleave)
 - [/teams/<team_id>/invite](#teamsteam_idinvite)
+- [/teams/<team_id>/invite/user](#teamsteam_idinviteuser)
 - [/teams/<team_id>/confirm](#teamsteam_idconfirm)
 - [/teams/<team_id>/rescind](#teamsteam_idrescind)
 - [/teams/<team_id>/reject](#teamsteam_idreject)
