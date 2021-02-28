@@ -227,6 +227,30 @@ User not in team | `{"message": "User not in team <team_id>"}` | 403 | `applicat
 Team size too big | `{"message": "Team size will be greater than 4"}` | 409 | `application/json`
 Team(s) already complete | `{"message": "Team already complete"}` | 409 | `application/json`
 
+## /teams/<team_id>/invite/user
+
+### POST
+Send an invite to a single user via email. <team_id> is the team making the invite.
+
+**Example Request Body:**
+```json
+{
+    "user_email": "johndoe@hackru.org"
+}
+```
+
+**Returns:**
+
+Situation | Value | HTTP Code | Type
+--------- | ----- | --------- | ----
+Success | `{"message": "Success"}` | 200 | `application/json`
+User email does not exist | `{"message": "User <user_email> does not exist"}` | 404 | `application/json`
+User email in a team already | `{"message": "User <user_email> already on a team with others"}` | 409 | `application/json`
+Invalid team id(s) | `{"message": "Invalid team id(s)"}` | 404 | `application/json`
+User not in team | `{"message": "User not in team <team_id>"}` | 403 | `application/json`
+Team size too big | `{"message": "Team size will be greater than 4"}` | 409 | `application/json`
+Team(s) already complete | `{"message": "Team already complete"}` | 409 | `application/json`
+
 ## /teams/<team_id>/confirm
 
 ### POST
